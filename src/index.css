@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode - Kékesebb árnyalatok OKLCH */
+  --bg-dark: 96.18% 0.0094 233.91;
+  --bg-sidebar: 100% 0 0;
+  --accent: 53.66% 0.174 256.74; /* #3d64ff */
+  --text-primary: 20.3% 0.024 252.33;
+  --text-secondary: 42.45% 0.03 249.79;
+  --border-custom: 92.41% 0.015 240.21;
+  --card-bg: 98.42% 0.006 233.91;
+}
+
+.dark {
+  /* Dark Mode - Eredeti sötét/zöld design OKLCH */
+  --bg-dark: 12.83% 0 0;
+  --bg-sidebar: 17.51% 0 0;
+  --accent: 73.1% 0.187 151.71; /* #22c55e */
+  --text-primary: 100% 0 0;
+  --text-secondary: 69.75% 0.01 264.54;
+  --border-custom: 24.16% 0.005 264.54;
+  --card-bg: 20.25% 0.005 264.54;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: oklch(var(--bg-dark));
+  color: oklch(var(--text-primary));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Egyéni görgetősáv a sidebarhoz */
+.stores-list-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.stores-list-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.stores-list-scrollbar::-webkit-scrollbar-thumb {
+  background: oklch(var(--border-custom));
+  border-radius: 10px;
+}
+
+.stores-list-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--text-secondary));
+}
+
+/* Rejtsd el a görgetősávot de maradj görgethető */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
